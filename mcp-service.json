@@ -1,0 +1,53 @@
+{
+  "schema_version": 2,
+  "name": "model-proxy",
+  "display_name": "多账号模型反代池",
+  "version": "0.1.0",
+  "description": "多账号模型反向代理与负载均衡插件：支持 Codex、Claude Code、Gemini CLI 多账号 2FA/邮箱接码自动登录，支持 Oxylabs 住宅粘性/独享 ISP 与本机多公网 IP 负载均衡，并提供统一 OpenAI / Anthropic / Gemini 反向代理 API 节点。",
+  "command": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "anx_model_proxy",
+    "--transport",
+    "http",
+    "--host",
+    "{host}",
+    "--port",
+    "{port}"
+  ],
+  "port": 8411,
+  "health": {
+    "path": "/healthz",
+    "interval": 60
+  },
+  "config": {
+    "schema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "proxy_port": {
+          "type": "integer",
+          "title": "合并反代 API 监听端口",
+          "default": 8410,
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "failover": {
+          "type": "boolean",
+          "title": "429 / 5xx 自动故障转移",
+          "default": true
+        },
+        "autostart_proxy": {
+          "type": "boolean",
+          "title": "插件启动时自动拉起合并反代节点",
+          "default": false
+        }
+      }
+    }
+  },
+  "secrets": [],
+  "autostart": true,
+  "autorestart": true
+}

@@ -1,0 +1,39 @@
+[project]
+name = "anx-model-proxy"
+version = "0.1.0"
+description = "Agent Nexus plugin: multi-account Codex / Claude Code / Gemini reverse proxy pool with 2FA & mail-code auto-login, Oxylabs and local multi-public-IP load balancing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcpkit",
+    "anyio>=4",
+    "httpx>=0.28.1",
+    "starlette>=0.37.0",
+    "uvicorn>=0.35.0",
+    "websockets>=14,<17",
+    "psutil>=5.9.0",
+]
+
+[tool.uv.sources]
+mcpkit = { path = "../mcpkit", editable = true }
+
+[project.scripts]
+anx-model-proxy = "anx_model_proxy.__main__:cli"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anx_model_proxy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+testpaths = ["tests"]
